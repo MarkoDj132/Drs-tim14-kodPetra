@@ -1,0 +1,7 @@
+__pycache__/
+.env
+.venv/
+node_modules/
+engine/uploads/*
+!engine/uploads/.gitkeep
+install-pyenv-win.ps1

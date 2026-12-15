@@ -1,0 +1,13 @@
+# Samo za lokalni razvoj: baza + redis (Engine pokrećeš lokalno kroz pipenv)
+services:
+  mysql:
+    image: mysql:8
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: planinarenje
+    ports:
+      - "3307:3306"
+  redis:
+    image: redis:7
+    ports:
+      - "6379:6379"
