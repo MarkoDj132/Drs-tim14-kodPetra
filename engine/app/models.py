@@ -24,7 +24,8 @@ class User(db.Model):
             "id": self.id, "first_name": self.first_name, "last_name": self.last_name,
             "email": self.email, "birth_date": self.birth_date.isoformat(),
             "gender": self.gender, "country": self.country, "street": self.street,
-            "number": self.number, "role": self.role, "image": self.image,
+            "number": self.number, "role": self.role,
+            "image": "/uploads/" + self.image if self.image else None,
             "created_at": self.created_at.isoformat(),
         }
 

@@ -22,6 +22,26 @@ def is_token_blacklisted(jwt_header, jwt_payload):
     return redis_client.exists("blacklist:" + jwt_payload["jti"]) == 1
 
 
+@jwt.unauthorized_loader
+def missing_token(reason):
+    return error("Potrebna je prijava", 401)
+
+
+@jwt.invalid_token_loader
+def invalid_token(reason):
+    return error("Neispravan token", 401)
+
+
+@jwt.expired_token_loader
+def expired_token(jwt_header, jwt_payload):
+    return error("Sesija je istekla, prijavite se ponovo", 401)
+
+
+@jwt.revoked_token_loader
+def revoked_token(jwt_header, jwt_payload):
+    return error("Token više ne važi (odjavljeni ste)", 401)
+
+
 @auth_bp.post("/register")
 def register():
     data = request.get_json(silent=True) or {}

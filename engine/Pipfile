@@ -11,6 +11,10 @@ flask-cors = "*"
 pymysql = "*"
 cryptography = "*"
 redis = "*"
+flask-socketio = "*"
+simple-websocket = "*"
+fpdf2 = "*"
+gunicorn = "*"
 
 [requires]
 python_version = "3.9"

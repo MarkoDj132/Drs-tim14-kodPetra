@@ -1,4 +1,4 @@
-# Samo za lokalni razvoj: baza + redis (Engine pokrećeš lokalno kroz pipenv)
+# Samo za lokalni razvoj: baza + redis (Engine se pokrece lokalno kroz pipenv)
 services:
   mysql:
     image: mysql:8
@@ -6,7 +6,7 @@ services:
       MYSQL_ROOT_PASSWORD: root
       MYSQL_DATABASE: planinarenje
     ports:
-      - "3307:3306"
+      - "3309:3306"
   redis:
     image: redis:7
     ports:
